@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff8ef;
+  --foreground: #102a43;
+
+  --main-red: #c91515;
+  --dark-navy: #102a43;
+  --light-beige: #fff8ef;
+  --card-white: #ffffff;
+  --border-beige: #f0e5d8;
 }
 
 @theme inline {
@@ -12,15 +18,39 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* リンク */
+a {
+  color: inherit;
+}
+
+/* ボタン */
+button {
+  font-family: inherit;
+}
+
+/* ページ共通 */
+main {
+  min-height: 100vh;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
 }
