@@ -59,6 +59,11 @@ export default function Navbar() {
           <Link href="/recommend" className="nav-link">
             おすすめ
           </Link>
+
+          <Link href="/reviews" className="nav-link">
+  店舗評価・レビュー
+</Link>
+
         </div>
       </div>
 
