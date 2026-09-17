@@ -154,7 +154,7 @@ const handleClear = () => {
         </h1>
 
         <p className="mt-4 text-lg">
-          自分好みの麻辣湯を作ってみよう！
+          自分好みの麻辣湯を作ってみよう♩
         </p>
 
         {/* スープ */}
