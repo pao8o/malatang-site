@@ -2,14 +2,30 @@
 
 import { useState } from "react";
 
+// 上に並べるタブ
+const TABS = ["スープ", "麺", "具材", "追加トッピング"] as const;
+type Tab = (typeof TABS)[number];
+
+// 具材の小見出し（この順番で表示する）
+const TOPPING_GROUPS = ["練り物", "きのこ", "野菜", "その他具材"];
+
+// 項目の形（group は具材だけ：小見出しの名前）
+type MalatangItem = {
+  name: string;
+  category: Tab;
+  group?: string;
+  description: string;
+};
+
 export default function Home() {
   // 検索欄に入力された文字
   const [searchWord, setSearchWord] = useState("");
 
-  const [showAll, setShowAll] = useState(false);
+  // 選んでいるタブ
+  const [selectedTab, setSelectedTab] = useState<Tab>("スープ");
 
   // 検索できる麻辣湯情報
-  const malatangItems = [
+  const malatangItems: MalatangItem[] = [
     {
       name: "麻辣湯",
       category: "スープ",
@@ -21,7 +37,7 @@ export default function Home() {
       description: "まろやかな味わいのスープです。",
     },
     {
-      name: "トムヤムクン",
+      name: "トムヤム",
       category: "スープ",
       description: "酸味のあるパンチの効いたスープです。",
     },
@@ -68,331 +84,386 @@ export default function Home() {
     {
       name: "海藻麵",
       category: "麺",
-      description: "ぷちぷちとした食感が特徴の麺です。",
-    },
-        {
-      name: "白菜",
-      category: "具材",
-      description: "スープとの相性がよく、やわらかな食感が特徴の具材です。",
+      description: "ぷちぷちとした食感が特徴の、低カロリー麺です。",
     },
     {
-      name: "青梗菜",
+      name: "魚卵団子",
       category: "具材",
-      description: "シャキシャキとした食感が楽しめる野菜です。",
+      group: "練り物",
+      description: "魚のすり身で作られていて中はプチプチ食感が特徴の、老若男女に大人気の食材です。",
     },
     {
-      name: "小松菜",
+      name: "翡翠餃子",
       category: "具材",
-      description: "スープとの相性抜群な野菜です。",
+      group: "練り物",
+      description: "緑の皮が特徴で、タネは魚介ベースの知る人ぞ知る食材です。",
     },
     {
-      name: "春菊",
+      name: "肉入りワンタン",
       category: "具材",
-      description: "独特の香りと風味が楽しめる野菜です。",
+      group: "練り物",
+      description: "肉の旨みを楽しめる、つるっとした食感のワンタンです。",
     },
     {
-      name: "もやし",
+      name: "水餃子",
       category: "具材",
-      description: "シャキシャキとした食感が特徴の定番野菜です。",
+      group: "練り物",
+      description: "もちもちとした皮と中のお肉を楽しめる餃子です。",
     },
     {
-      name: "豆苗",
+      name: "もち米焼売",
       category: "具材",
-      description: "スープとの相性がよく、手軽に食べられる野菜です。",
+      group: "練り物",
+      description: "もちもちのもち米が包まれた、食べ応えのある焼売です。",
     },
     {
-      name: "えのき",
+      name: "小籠包",
       category: "具材",
-      description: "細長く、面白い食感が特徴のきのこです。",
+      group: "練り物",
+      description: "肉の味わいを楽しめる具材です。",
     },
     {
-      name: "舞茸",
+      name: "軟骨入り団子",
       category: "具材",
-      description: "香りがよく、独特の食感が楽しめるきのこです。",
-    },
-    {
-      name: "しめじ",
-      category: "具材",
-      description: "歯ごたえがあり、スープによく合うきのこです。",
-    },
-    {
-      name: "はなびらたけ",
-      category: "具材",
-      description: "コリコリとした食感で癖があまりない秋限定食材です。",
-    },
-    {
-      name: "霜降りひらたけ",
-      category: "具材",
-      description: "スープの味がよく染み込む、秋限定食材です。",
-    },
-    {
-      name: "黒きくらげ",
-      category: "具材",
-      description: "コリコリとした食感が特徴のきくらげです。",
-    },
-    {
-      name: "白きくらげ",
-      category: "具材",
-      description: "コリコリとした食感が特徴で、スープとよく合います。",
-    },
-    {
-      name: "ブンモジャ",
-      category: "具材",
-      description: "もちもちとした食感が特徴で、若者に大人気の食材です。",
-    },
-    {
-      name: "玉ねぎ",
-      category: "具材",
-      description: "甘みがあり、スープとの相性がよい野菜です。",
-    },
-    {
-      name: "にら",
-      category: "具材",
-      description: "香りが強く、麻辣湯の風味を引き立てる野菜です。",
-    },
-    {
-      name: "長ネギ",
-      category: "具材",
-      description: "香りと甘みがあり、スープによく合う野菜です。",
-    },
-    {
-      name: "アスパラガス",
-      category: "具材",
-      description: "シャキシャキとした食感が特徴の野菜です。",
-    },
-    {
-      name: "湯葉",
-      category: "具材",
-      description: "やわらかな食感で、スープの味がよく染み込む具材です。",
-    },
-    {
-      name: "ヤングコーン",
-      category: "具材",
-      description: "シャキシャキとした食感と自然な甘みが特徴です。",
-    },
-    {
-      name: "ふくろたけ",
-      category: "具材",
-      description: "コリコリとした食感が特徴で、少量から選べて挑戦しやすい具材です。",
-    },
-    {
-      name: "うずらの卵",
-      category: "具材",
-      description: "小さく食べやすく、スープとの相性がよい具材です。",
-    },
-    {
-      name: "パプリカ",
-      category: "具材",
-      description: "彩りがよく、シャキシャキとした食感が楽しめる野菜です。",
-    },
-    {
-      name: "山くらげ",
-      category: "具材",
-      description: "コリコリとした食感が特徴で、食物繊維が豊富な具材です。",
-    },
-    {
-      name: "にんにくの芽",
-      category: "具材",
-      description: "独特な風味が特徴です。",
-    },
-    {
-      name: "さつまいも",
-      category: "具材",
-      description: "自然な甘みがあり、辛いスープのアクセントになります。",
-    },
-    {
-      name: "高野豆腐",
-      category: "具材",
-      description: "スープをよく吸い込み、独特の食感が楽しめる具材です。",
-    },
-    {
-      name: "れんこん",
-      category: "具材",
-      description: "シャキシャキとした食感が特徴の野菜です。",
-    },
-    {
-      name: "揚げパン",
-      category: "具材",
-      description: "スープを吸わせて楽しめる、食べ応えのある具材です。",
-    },
-    {
-      name: "かにかま",
-      category: "具材",
-      description: "スープと味がよく絡む、お子様でも食べやすい具材です。",
-    },
-    {
-      name: "厚焼き玉子",
-      category: "具材",
-      description: "甘めの卵焼きで、塩辛い麻辣湯の丁度いい口直しになります。",
-    },
-    {
-      name: "ミニトマト",
-      category: "具材",
-      description: "酸味と甘みがあり、スープに彩りを加える具材です。",
-    },
-    {
-      name: "ソーセージ",
-      category: "具材",
-      description: "肉の旨みがあり、食べ応えのある具材です。",
+      group: "練り物",
+      description: "コリコリとした軟骨の食感が特徴の、肉肉しいお団子です。",
     },
     {
       name: "チーズトッポギ",
       category: "具材",
+      group: "練り物",
       description: "お餅のトッポギの中にチーズが入っている腹持ちの良い食材です。",
     },
     {
       name: "えび団子",
       category: "具材",
+      group: "練り物",
       description: "えびのすり身で作られた、えびの風味がよく感じられるお団子です。",
     },
     {
-      name: "軟骨入り団子",
+      name: "ソーセージ",
       category: "具材",
-      description: "コリコリとした軟骨の食感が特徴の、肉肉しいお団子です。",
+      group: "練り物",
+      description: "肉の旨みがあり、食べ応えのある具材です。",
     },
     {
       name: "がんもどき",
       category: "具材",
+      group: "練り物",
       description: "豆腐を使った具材で、スープの味が染み込みやすい食材です。",
     },
     {
-      name: "生姜入りとり団子",
+      name: "高野豆腐",
       category: "具材",
-      description: "生姜の味が効いた身体温まるお団子です。",
+      group: "練り物",
+      description: "スープをよく吸い込み、独特の食感が楽しめる具材です。",
     },
     {
-      name: "魚卵団子",
+      name: "鴨団子",
       category: "具材",
-      description: "魚のすり身で作られていて中はプチプチ食感が特徴の、老若男女に大人気の食材です。",
+      group: "練り物",
+      description: "鴨肉の旨みがぎゅっと詰まった、ジューシーなお団子です。",
     },
     {
-      name: "肉入りワンタン",
+      name: "白きくらげ",
       category: "具材",
-      description: "肉の旨みを楽しめる、つるっとした食感のワンタンです。",
+      group: "きのこ",
+      description: "食物繊維がたっぷりな、スープとよく合うきくらげです。",
     },
     {
-      name: "小籠包",
+      name: "黒きくらげ",
       category: "具材",
-      description: "肉の旨みとジューシーな味わいを楽しめる具材です。",
+      group: "きのこ",
+      description: "コリコリとした食感が特徴です。",
     },
     {
-      name: "水餃子",
+      name: "白えのき",
       category: "具材",
-      description: "もちもちとした皮と具材を楽しめる餃子です。",
+      group: "きのこ",
+      description: "食感がよく、比較的食べやすいきのこです。",
     },
     {
-      name: "翡翠餃子",
+      name: "舞茸",
       category: "具材",
-      description: "緑の皮が特徴で、タネは魚介ベースの知る人ぞ知る食材です。",
+      group: "きのこ",
+      description: "香りがよく、独特の風味が楽しめるきのこです。",
+    },
+    {
+      name: "しめじ",
+      category: "具材",
+      group: "きのこ",
+      description: "食べごたえがあり、スープによく合うきのこです。",
+    },
+    {
+      name: "ふくろだけ",
+      category: "具材",
+      group: "きのこ",
+      description: "コリコリとした食感が特徴で、少量から挑戦しやすい具材です。",
+    },
+    {
+      name: "オレンジ白菜",
+      category: "具材",
+      group: "野菜",
+      description: "白菜より甘みが強く、鮮やかなオレンジ色が特徴の野菜です。",
+    },
+    {
+      name: "ちぢみほうれん草",
+      category: "具材",
+      group: "野菜",
+      description: "寒さで甘みが増した、肉厚で味の濃いほうれん草です。",
+    },
+    {
+      name: "玉ねぎ",
+      category: "具材",
+      group: "野菜",
+      description: "スープとよく絡む野菜です。",
+    },
+    {
+      name: "長ネギ",
+      category: "具材",
+      group: "野菜",
+      description: "香りと甘みがあり、スープによく合う野菜です。",
+    },
+    {
+      name: "レンコン",
+      category: "具材",
+      group: "野菜",
+      description: "シャキシャキとした食感が特徴です。",
+    },
+    {
+      name: "アスパラガス",
+      category: "具材",
+      group: "野菜",
+      description: "食感が良く、風味もあり、食べ応えのある野菜です。",
+    },
+    {
+      name: "にんにくの芽",
+      category: "具材",
+      group: "野菜",
+      description: "独特な風味が特徴です。",
+    },
+    {
+      name: "ニラ",
+      category: "具材",
+      group: "野菜",
+      description: "香りが強く、麻辣湯の風味を引き立てます。",
+    },
+    {
+      name: "豆苗",
+      category: "具材",
+      group: "野菜",
+      description: "スープとの相性がよく、手軽に食べられる野菜です。",
+    },
+    {
+      name: "小松菜",
+      category: "具材",
+      group: "野菜",
+      description: "スープとの相性抜群な野菜です。",
+    },
+    {
+      name: "チンゲン菜",
+      category: "具材",
+      group: "野菜",
+      description: "シャキシャキとした食感が楽しめる野菜です。",
+    },
+    {
+      name: "もやし",
+      category: "具材",
+      group: "野菜",
+      description: "スープとよく合う定番野菜です。",
+    },
+    {
+      name: "白菜",
+      category: "具材",
+      group: "野菜",
+      description: "スープとの相性がよく、やわらかな食感が特徴の具材です。",
+    },
+    {
+      name: "ミニトマト",
+      category: "具材",
+      group: "野菜",
+      description: "酸味と甘みがあり、麻辣湯に彩りを加える具材です。",
+    },
+    {
+      name: "ヤングコーン",
+      category: "具材",
+      group: "野菜",
+      description: "シャキシャキとした食感と自然な甘みが特徴です。",
+    },
+    {
+      name: "やまくらげ",
+      category: "具材",
+      group: "野菜",
+      description: "レタスの茎を乾燥させて物で、コリコリとした食感が特徴の食物繊維が豊富な具材です。",
+    },
+    {
+      name: "カリフラワー",
+      category: "具材",
+      group: "野菜",
+      description: "スープがよく絡む野菜です。",
+    },
+    {
+      name: "パプリカ",
+      category: "具材",
+      group: "野菜",
+      description: "彩りがよく、シャキシャキとした食感が楽しめる野菜です。",
+    },
+    {
+      name: "さつまいも",
+      category: "具材",
+      group: "野菜",
+      description: "自然な甘みがあり、辛いスープの口直しになります。",
+    },
+    {
+      name: "うずら",
+      category: "具材",
+      group: "その他具材",
+      description: "小さく食べやすく、スープとの相性がよいです。",
+    },
+    {
+      name: "かにかま",
+      category: "具材",
+      group: "その他具材",
+      description: "スープと味がよく絡む、お子様でも食べやすい具材です。",
+    },
+    {
+      name: "厚焼き玉子",
+      category: "具材",
+      group: "その他具材",
+      description: "甘めの卵焼きで、塩辛い麻辣湯の丁度いい口直しになります。",
+    },
+    {
+      name: "ブンモジャ",
+      category: "具材",
+      group: "その他具材",
+      description: "もちもちとした食感が特徴で、若者に大人気の食材です。",
+    },
+    {
+      name: "湯葉",
+      category: "具材",
+      group: "その他具材",
+      description: "やわらかな食感で、スープの味がよく染み込む具材です。",
     },
     {
       name: "豚肉",
-      category: "具材",
+      category: "追加トッピング",
       description: "肉系の具材で一番人気の食材です。",
     },
     {
       name: "牛肉",
-      category: "具材",
+      category: "追加トッピング",
       description: "しっかりとした肉の旨みが楽しめる具材です。",
     },
     {
-      name: "ラム肉",
-      category: "具材",
+      name: "羊肉",
+      category: "追加トッピング",
       description: "独特の風味と肉の旨みが楽しめる具材です。",
     },
     {
-      name: "とり肉",
-      category: "具材",
+      name: "鶏肉",
+      category: "追加トッピング",
       description: "あっさりとした味わいで、スープと相性のよい肉系の具材です。",
     },
     {
-      name: "いか",
-      category: "具材",
-      description: "歯ごたえがあり、魚介の旨みを楽しめる具材です。",
-    },
-    {
       name: "えび",
-      category: "具材",
+      category: "追加トッピング",
       description: "ぷりぷりとした食感と魚介の旨みが特徴の具材です。",
     },
     {
+      name: "いか",
+      category: "追加トッピング",
+      description: "歯ごたえがあり、魚介の旨みを楽しめる具材です。",
+    },
+    {
       name: "ほたて",
-      category: "具材",
+      category: "追加トッピング",
       description: "魚介の旨みを楽しめる具材です。",
     },
     {
       name: "あさり",
-      category: "具材",
+      category: "追加トッピング",
       description: "貝の旨みがスープに広がる魚介系の具材です。",
     },
     {
+      name: "モッツァレラチーズ",
+      category: "追加トッピング",
+      description: "まろやかな味わいで、若者に大人気のトッピングです。",
+    },
+    {
       name: "半熟味玉",
-      category: "具材",
+      category: "追加トッピング",
       description: "当店ならではの味付けが楽しめる大人気トッピングです。",
     },
     {
       name: "生卵",
-      category: "具材",
+      category: "追加トッピング",
       description: "スープに入れることでまろやかな味わいになります。",
     },
     {
-      name: "ふーたま",
-      category: "具材",
-      description: "麩と卵を組み合わせた、もちもちとした食感の具材です。",
-    },
-    {
-      name: "肉味噌",
-      category: "具材",
-      description: "肉の旨みと生姜の味が引き立つ具材です。",
+      name: "フータマ",
+      category: "追加トッピング",
+      description: "もちもちとした食感の具材です。",
     },
     {
       name: "パクチー",
-      category: "具材",
+      category: "追加トッピング",
       description: "独特の香りが特徴で、麻辣湯の風味を引き立てます。",
     },
     {
-      name: "モッツァレラチーズ",
-      category: "具材",
-      description: "まろやかな味わいで、若者に大人気のトッピングです。",
-    },
-    {
-      name: "高菜",
-      category: "具材",
-      description: "ほどよい塩味と風味があり、スープのアクセントになります。",
-    },
-    {
-      name: "めかぶ",
-      category: "具材",
-      description: "独特の粘りと食感が楽しめる海藻系の具材です。",
+      name: "豆腐",
+      category: "追加トッピング",
+      description: "やわらかな食感で、優しい麻辣湯を作り出す具材です。",
     },
     {
       name: "納豆",
-      category: "具材",
-      description: "独特の風味と粘りがあり、個性的な味わいを楽しめる具材です。",
+      category: "追加トッピング",
+      description: "独特の風味と粘りで個性的な味わいを楽しめる具材です。",
     },
     {
-      name: "豆腐",
-      category: "具材",
-      description: "やわらかな食感で、優しい麻辣湯を作り出す具材です。",
+      name: "めかぶ",
+      category: "追加トッピング",
+      description: "独特の粘りと食感が楽しめる海藻系の具材です。",
+    },
+    {
+      name: "高菜",
+      category: "追加トッピング",
+      description: "ほどよい塩味と風味がスープのアクセントになります。",
+    },
+    {
+      name: "肉味噌",
+      category: "追加トッピング",
+      description: "肉の旨みと生姜の味が引き立つ具材です。",
     },
   ];
 
-  // 入力された文字に合うものだけ表示
-  const filteredItems = malatangItems.filter((item) => {
+  // 入力された文字に合うものだけ残す（「きのこ」など小見出しの名前でも探せる）
+  const searchedItems = malatangItems.filter((item) => {
     return (
       item.name.includes(searchWord) ||
       item.category.includes(searchWord) ||
-      item.description.includes(searchWord)
+      item.description.includes(searchWord) ||
+      (item.group ?? "").includes(searchWord)
     );
   });
 
-  const displayedItems = searchWord || showAll
-  ? filteredItems
-  : filteredItems.slice(0, 6);
+  // 選んでいるタブのものだけ残す
+  const filteredItems = searchedItems.filter((item) => item.category === selectedTab);
+
+  // 表示するまとまり（具材タブのときだけ小見出しごとに分ける）
+  const sections =
+    selectedTab === "具材"
+      ? TOPPING_GROUPS.map((group) => ({
+          title: group,
+          items: filteredItems.filter((item) => item.group === group),
+        })).filter((section) => section.items.length > 0)
+      : [{ title: "", items: filteredItems }];
+
+  // タブに出す件数
+  const countOf = (tab: Tab) => searchedItems.filter((item) => item.category === tab).length;
 
   return (
     <main className="min-h-screen bg-orange-50 text-gray-800">
-      <section className="mx-auto max-w-5xl px-6 py-20">
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
 
         {/* タイトル */}
         <h1 className="text-5xl font-bold text-red-700">
@@ -423,54 +494,68 @@ export default function Home() {
           </h2>
 
           <p className="mt-3">
-            気になる具材・スープ・麺を検索できます。
+            気になるスープ・麺・具材・トッピングを検索できます。
           </p>
 
           <input
             type="text"
             value={searchWord}
             onChange={(e) => setSearchWord(e.target.value)}
-            placeholder="例：青梗菜、太帯春雨、麻辣湯"
+            placeholder="例：麻辣湯、太帯春雨、黒きくらげ"
             className="mt-6 w-full rounded-xl border border-gray-300 px-5 py-4 text-lg outline-none focus:border-red-500"
           />
 
-          <p className="mt-4 text-gray-600">
-            {searchWord
-              ? `「${searchWord}」の検索結果`
-              : "すべての項目を表示しています"}
-          </p>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {displayedItems.map((item) => (
-              <div
-                key={item.name}
-                className="rounded-xl bg-orange-50 p-5"
+          {/* タブ（横並びのラベル） */}
+          <div className="mt-6 flex flex-wrap gap-2">
+            {TABS.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setSelectedTab(tab)}
+                className={`rounded-full border px-5 py-1.5 text-sm font-bold transition ${
+                  selectedTab === tab
+                    ? "border-red-600 bg-red-600 text-white"
+                    : "border-gray-300 bg-white text-gray-600 hover:border-red-400 hover:text-red-600"
+                }`}
               >
-                <p className="text-sm font-bold text-red-600">
-                  {item.category}
-                </p>
-
-                <h3 className="mt-1 text-xl font-bold">
-                  {item.name}
-                </h3>
-
-                <p className="mt-2">
-                  {item.description}
-                </p>
-              </div>
+                {tab}
+                <span className="ml-1.5 font-normal opacity-80">{countOf(tab)}</span>
+              </button>
             ))}
           </div>
 
-          {!searchWord && filteredItems.length > 10 && (
-  <div className="mt-8 text-center">
-    <button
-      onClick={() => setShowAll(!showAll)}
-      className="rounded-xl bg-red-600 px-8 py-3 text-lg font-bold text-white transition hover:bg-red-700"
-    >
-      {showAll ? "▲ 閉じる" : "▼ もっと見る"}
-    </button>
-  </div>
-)}
+          <p className="mt-4 text-gray-600">
+            {searchWord
+              ? `「${searchWord}」の検索結果（${selectedTab}）`
+              : `${selectedTab}を表示しています`}
+          </p>
+
+          {sections.map((section) => (
+            <div key={section.title || selectedTab} className="mt-6">
+              {/* 小見出し（具材タブのときだけ） */}
+              {section.title && (
+                <h3 className="border-l-4 border-red-600 pl-3 text-lg font-bold">
+                  {section.title}
+                </h3>
+              )}
+
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+                {section.items.map((item) => (
+                  <div
+                    key={item.name}
+                    className="rounded-xl bg-orange-50 p-4 sm:p-5"
+                  >
+                    <h3 className="text-base font-bold sm:text-xl">
+                      {item.name}
+                    </h3>
+
+                    <p className="mt-2 text-sm sm:text-base">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
 
           {filteredItems.length === 0 && (
             <p className="mt-6 text-center text-gray-500">
