@@ -23,7 +23,7 @@ export const GRAM_STEP = 5;
 // スープ・辛さ・麺
 // -------------------------
 
-export const soups = ["麻辣湯", "胡麻坦々", "トムヤムクン", "酸辣湯", "豆乳", "極薬膳", "強壮油"];
+export const soups = ["麻辣湯", "胡麻坦々", "トムヤム", "酸辣湯", "豆乳", "極薬膳", "強壮油"];
 
 // 0辛〜10辛
 export const spicinessLevels = Array.from({ length: 11 }, (_, i) => i);

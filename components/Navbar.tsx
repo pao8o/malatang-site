@@ -34,7 +34,7 @@ export default function Navbar() {
             whiteSpace: "nowrap",
           }}
         >
-          🍜 麻辣湯サイト
+        麻辣湯サイト
         </Link>
 
         <div
